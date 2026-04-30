@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCAM - The Ultimate Fast Format</title>
+    <style>
+        /* Reset body margin and padding */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-decoration: none;
+        }
+
+        nav {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .nav-menu li {
+            display: inline;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #ff6b35;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 850px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .hero-content {
+            position: absolute;
+            z-index: 3;
+            max-width: 1200px;
+            padding: 2.5rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            margin: 0 20px;
+        }
+        
+        /* Hero Slideshow */
+        .hero-slideshow {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 1000px;
+            z-index: 1;
+        }
+        
+        .hero-slide {
+            width: 100%;
+            height: 100vh;
+            min-height: 800px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .owl-carousel, 
+        .owl-stage-outer, 
+        .owl-stage, 
+        .owl-item {
+            height: 100%;
+        }
+        
+        .owl-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .owl-prev,
+        .owl-next {
+            background: rgba(0, 0, 0, 0.5) !important;
+            color: white !important;
+            font-size: 24px !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            margin: 0 20px;
+            pointer-events: auto;
+            z-index: 10;
+        }
+        
+        .owl-dots {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .owl-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5) !important;
+            margin: 0 5px;
+        }
+        
+        .owl-dot.active {
+            background: #ff6b35 !important;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 5rem 2rem;
+            background: #fff;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            margin-top: 2rem;
+            color: #999;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .register-btn {
+            background: orange;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+        }
+
+        /* Gallery Section Styles */
+        .gallery-section {
+            background: #fff;
+            padding: 60px 0 80px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 2.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            cursor: pointer;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(.4,2,.6,1), box-shadow 0.3s, opacity 0.7s;
+        }
+        .gallery-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s cubic-bezier(.4,2,.6,1);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08) rotate(-2deg);
+            filter: brightness(1.08) saturate(1.2);
+        }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,rgba(255,255,255,0.05) 0%,rgba(0,0,0,0.08) 100%);
+            pointer-events: none;
+            transition: background 0.3s;
+        }
+        .gallery-item:hover::after {
+            background: linear-gradient(135deg,rgba(255,255,255,0.12) 0%,rgba(0,0,0,0.18) 100%);
+        }
+        /* Lightbox Styles */
+        .gallery-lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .gallery-lightbox.active {
+            display: flex;
+            animation: fadeInLightbox 0.4s;
+        }
+        @keyframes fadeInLightbox {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            animation: popIn 0.5s cubic-bezier(.4,2,.6,1);
+        }
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 2.5rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.2s;
+        }
+        .close-lightbox:hover {
+            color: #ff6b35;
+        }
+        @media (max-width: 600px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-item img {
+                height: 120px;
+            }
+        }
+
+        /* Folded corner effect for the top-right */
+        .corner-fold {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 2001;
+            pointer-events: none;
+        }
+        .corner-fold svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .corner-fold-anim {
+            animation: foldWave 2s cubic-bezier(.4,2,.6,1) infinite alternate;
+        }
+        @keyframes foldWave {
+            0% { filter: drop-shadow(0 0 0 #fff); }
+            100% { filter: drop-shadow(0 0 12px #b3a7ff); }
+        }
+
+        /* Why Tennis Cricket Section Animations */
+        .why-tennis-card {
+            flex: 1 1 320px;
+            min-width: 260px;
+            max-width: 370px;
+            background: linear-gradient(135deg,#fff 80%,#e0e7ff 100%);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(120,120,180,0.10);
+            padding: 38px 28px 32px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 
+                transform 0.35s cubic-bezier(.4,2,.6,1),
+                box-shadow 0.35s cubic-bezier(.4,2,.6,1),
+                background 0.35s;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px) scale(0.97);
+            will-change: transform, box-shadow, background;
+        }
+        .why-tennis-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: whyFadeIn 0.7s cubic-bezier(.4,2,.6,1) forwards;
+        }
+        @keyframes whyFadeIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.97);}
+            to { opacity: 1; transform: translateY(0) scale(1);}
+        }
+        .why-tennis-card:hover {
+            transform: translateY(-12px) scale(1.04) rotate(-1deg);
+            box-shadow: 0 16px 48px 0 rgba(120,120,180,0.18), 0 2px 8px 0 rgba(255,107,53,0.08);
+            background: linear-gradient(120deg,#f8f9fa 60%,#e0e7ff 100%);
+            z-index: 2;
+        }
+        .why-tennis-card .why-icon {
+            font-size: 3.2rem;
+            margin-bottom: 18px;
+            transition: transform 0.4s cubic-bezier(.4,2,.6,1), filter 0.3s;
+            filter: drop-shadow(0 2px 8px rgba(120,120,180,0.10));
+        }
+        .why-tennis-card:hover .why-icon {
+            transform: scale(1.18) rotate(-6deg);
+            filter: drop-shadow(0 6px 18px rgba(120,120,180,0.18));
+        }
+        .why-tennis-card .why-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 0.95rem;
+            padding: 2px 14px;
+            border-radius: 12px 0 12px 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #fff;
+            background: linear-gradient(90deg, #ff6b35 60%, #764ba2 100%);
+            box-shadow: 0 2px 8px rgba(120,120,180,0.10);
+            opacity: 0.92;
+            transition: background 0.3s;
+            animation: whyBadgePulse 2s infinite alternate;
+        }
+        @keyframes whyBadgePulse {
+            0% { opacity: 0.92; }
+            100% { opacity: 1; box-shadow: 0 0 16px #ffb34744; }
+        }
+        .why-tennis-card:hover .why-badge {
+            background: linear-gradient(90deg, #764ba2 40%, #ff6b35 100%);
+        }
+        /* Responsive for Why Tennis Cricket */
+        @media (max-width: 900px) {
+            .why-tennis-row {
+                flex-direction: column;
+                gap: 28px !important;
+            }
+        }
+    </style>
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <style>
+        /* Hero Slideshow */
+        .hero-slideshow {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .hero-slide {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .owl-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        
+        .owl-prev,
+        .owl-next {
+            background: rgba(0, 0, 0, 0.5) !important;
+            color: white !important;
+            font-size: 24px !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            margin: 0 20px;
+            pointer-events: auto;
+        }
+        
+        .owl-dots {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .owl-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5) !important;
+            margin: 0 5px;
+        }
+        
+        .owl-dot.active {
+            background: #ff6b35 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Folded corner SVG effect -->
+    <div class="corner-fold">
+        <svg viewBox="0 0 80 80">
+            <polygon class="corner-fold-anim" points="0,0 80,0 80,80" fill="#7c6ee6"/>
+            <polygon points="0,0 80,0 60,20 0,20" fill="#fff" opacity="0.15"/>
+            <polygon points="80,0 80,80 60,20" fill="#fff" opacity="0.10"/>
+        </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="./images/logo.png" alt="TCAM Logo" style="height:40px;vertical-align:middle;margin-right:10px;">
+                TCAM
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="managment.html">Managment</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="tournament.php">Tournament</a></li>
+                    <li><a href="gallery.php">Gallery</a></li>
+                    <li><a href="student-search.php">🔍 Search Data</a></li>
+                    <li><a href="single-registration-enhanced.html">📝 Registration</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 1rem;">
+                <button class="register-btn" onclick="scrollToBooking()">Registration</button>
+            </div>
+            </header>
+
+    <!-- Floating Marquee Section -->
+    <div style="width:100vw;overflow:hidden;background:#000;padding:8px 0;position:relative;z-index:900;">
+        <marquee behavior="scroll" direction="left" scrollamount="7" style="color:#fff;font-size:1.15rem;font-weight:bold;letter-spacing:0.5px;">
+            <span style="margin-right:32px;">
+                <span style="color:#ffb347;">●</span> TCAM
+            </span>
+            <span style="margin-right:32px;">
+                <span style="color:#fff;">●</span> Tennis Cricket Association  India (TCAI)
+            </span>
+            <span style="margin-right:32px;">
+                <span style="color:#fff;">●</span> Affiliated by International Tennis Cricket Federation (ITCF)
+            </span>
+        </marquee>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Hero Slideshow -->
+        <div class="hero-slideshow" id="home-section">
+            <div class="owl-carousel hero-carousel">
+                <!-- Images from TCAI directory -->
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0079.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0080.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0081.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0082.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0083.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0084.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0085.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0086.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0087.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('images/TCAI/IMG-20250628-WA0088.jpg');"></div>
+            </div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <div style="margin-bottom: 1.5rem;">
+                <h1 style="color: #ffb347; font-size: 2.5rem; margin-bottom: 1rem; font-weight: bold; letter-spacing: 1px;">
+                    Welcome to TCAM
+                </h1>
+                <p style="color: #fff; font-size: 1.2rem; margin-bottom: 0; line-height: 1.6;">
+                    Join Maharashtra's premier platform for nurturing cricket talent.<br>
+                    <span style="color:#ffe0b2;">Our programs focus on <b>technical excellence</b>, <b>physical fitness</b>, and <b>mental toughness</b> to develop well-rounded cricketers.</span>
+                </p>
+            </div>
+            <div class="cta-buttons" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#booking" class="btn-primary" style="display: inline-block; padding: 0.8rem 2rem; background: #ff6b35; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; border: 2px solid #ff6b35;">Book Your Game</a>
+                <a href="#features" class="btn-secondary" style="display: inline-block; padding: 0.8rem 2rem; background: transparent; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; border: 2px solid white;">Learn More</a>
+                <a href="student-search.php" class="btn-search" style="display: inline-block; padding: 0.8rem 2rem; background: #764ba2; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; border: 2px solid #764ba2;">🔍 Search Registration</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding: 80px 0 40px 0; background: #fff;">
+        <div class="container">
+            <div style="text-align:center;">
+                <div style="font-size: 1.2rem; color: #888; margin-bottom: 10px;">About Us</div>
+                <h1 style="font-size:2.8rem; font-weight: bold; margin-bottom: 20px;">Tennis Cricket Association Maharashtra</h1>
+                <p style="max-width: 800px; margin: 0 auto 40px auto; color: #888; font-size: 1.25rem; line-height: 1.6; text-align: justify; text-align-last: center; text-wrap: balance; hyphens: auto; word-spacing: 0.1em;">
+                    The Tennis Cricket Association Maharashtra (TCAM) is affiliated to Tennis Cricket Association of India (TCAI) the official governing body for tennis cricket in Maharashtra. Established with a vision to promote and develop tennis cricket across the state, we provide a structured platform for players of all ages to showcase their talent and represent Maharashtra at national levels.
+                </p>
+            </div>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h2 style="font-size:2rem; margin-bottom: 18px;">Our Mission</h2>
+                <p style="color: #666; font-size: 1.1rem; margin-bottom: 24px;">
+                    To nurture and promote tennis cricket at the grassroots level in Maharashtra, identify and develop young talent across all districts, and provide them with opportunities to excel at state and national levels.
+                </p>
+                <ul style="list-style: none; padding-left: 0; color: #222; font-size: 1.08rem;">
+                    <li style="margin-bottom: 10px;">✔ Promote tennis cricket across all 36 districts of Maharashtra</li>
+                    <li style="margin-bottom: 10px;">✔ Organize structured district and state-level tournaments</li>
+                    <li style="margin-bottom: 10px;">✔ Develop coaching programs in partnership with local academies</li>
+                    <li style="margin-bottom: 10px;">✔ Establish strong district-level associations</li>
+                    <li style="margin-bottom: 10px;">✔ Identify and nurture talent for national representation</li>
+                </ul>
+                <!-- Added content below Our Mission -->
+                <div style="margin-top:40px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px;">
+                    <!-- Image left, text right -->
+                    <div style="flex: 0 0 220px; max-width:220px; min-width:180px;">
+                        <img src="./Meenakshi_Maam.jpg" alt="Meenakshi Ghadigaonkar" style="width: 100%; border-radius: 14px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); object-fit:cover;">
+                        <div style="text-align:center; margin-top:10px; color:#444; font-weight:bold;">Minakshi Ghadigaonkar</div>
+                    </div>
+                    <div style="flex: 1 1 340px; min-width:260px;">
+                        <h2 style="font-size:2rem; margin-bottom: 18px;">About Minakshi Ghadigaonkar</h2>
+                        <p style="color: #666; font-size: 1.1rem;">
+                            Minakshi Ghadigaonkar was born into a humble farming family in the Latur district of Maharashtra. Her parents, Uttam Shankar Puri and Laxmibai Uttam Puri, instilled good values and discipline in her from an early age. Despite being physically challenged with one leg and one hand, her father had a deep interest in sports, especially kabaddi. His struggle and love for sports had a profound impact on Minakshi's life and laid the foundation for her sporting spirit.
+                        </p>
+                        <p style="color: #666; font-size: 1.1rem;">
+                            After marriage, Minakshi's life took a new turn. She married Vilas Ghadigaonkar and began a new life in Nashik, Maharashtra. Her husband and in-laws always encouraged her to pursue education and sports.
+                        </p>
+                        <p style="color: #666; font-size: 1.1rem;">
+                            Minakshi Ghadigaonkar began her career as a sports teacher in schools and colleges, where she inspired and guided many young students. Her dedication to sports connected her with the Tennis Cricket Association of India. She initially served as the Secretary of the Nashik district, where her working style and leadership quickly gained recognition.
+                        </p>
+                        <p style="color: #666; font-size: 1.1rem;">
+                            Through consistent hard work and contribution, she became the State Secretary of Maharashtra, and today, she proudly serves as the National Secretary of the Tennis Cricket Association of India. Her journey from a small-town girl to a national-level leader is a living story of determination, confidence, and relentless effort.
+                        </p>
+                        <div style="border-left: 4px solid #f44336; padding-left: 18px; margin: 32px 0;">
+                            <span style="color:#f44336; font-size:1.2rem; font-weight:600;">Message to Future Players:</span>
+                            <blockquote style="margin: 10px 0 0 0; color:#888; font-style:italic;">
+                                "Believe in yourself, stay disciplined, and play with all your heart. Your dedication will surely be recognized. Tennis Cricket is progressing rapidly, and the next shining star could be you. Keep growing continuously and never stop dreaming."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <hr style="margin:40px 0;">
+                <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px;">
+                    <div style="flex: 1 1 340px; min-width:260px;">
+                        <h2 style="font-size:2rem; margin-bottom: 18px;">About Mayuri Ghadigaonkar</h2>
+                        <p style="color: #666; font-size: 1.1rem;">
+                            Mayuri Ghadigaonkar, daughter of Meenakshi Ghadigaonkar and Vilas Ghadigaonkar, has been interested in sports since childhood. Inspired by her parents, she has grown up with a passion for cricket and kabaddi. Her educational background includes an M.B.A., which she combines with her love for sports in her leadership role.
+                        </p>
+                        <p style="color: #666; font-size: 1.1rem;">
+                            As the President of the Tennis Cricket Association Maharashtra, Mayuri is committed to taking the game of Tennis Cricket to rural areas, discovering emerging talents, and elevating them to the national level. Her vision extends beyond sports, aiming to create positive social transformation through athletic development.
+                        </p>
+                        <div style="border-left: 4px solid #f44336; padding-left: 18px; margin: 32px 0;">
+                            <span style="color:#f44336; font-size:1.2rem; font-weight:600;">Message to the Youth:</span>
+                            <blockquote style="margin: 10px 0 0 0; color:#888; font-style:italic;">
+                                "Dream big, but never shy away from working hard to achieve them. Discipline, perseverance, and confidence are the true strengths of success. Play with honesty on the field, and opportunities will surely knock at your door."
+                            </blockquote>
+                        </div>
+                        <h3 style="font-size:1.3rem; margin-top:30px;">Vision for Maharashtra Tennis Cricket:</h3>
+                        <ul style="list-style: none; padding-left: 0; color: #222; font-size: 1.08rem;">
+                            <li style="margin-bottom: 10px; color:#f44336;">&#10004; <span style="color:#444;">Promote Tennis Cricket in rural areas</span></li>
+                            <li style="margin-bottom: 10px; color:#f44336;">&#10004; <span style="color:#444;">Identify and nurture young talent</span></li>
+                            <li style="margin-bottom: 10px; color:#f44336;">&#10004; <span style="color:#444;">Provide quality training and facilities</span></li>
+                            <li style="margin-bottom: 10px; color:#f44336;">&#10004; <span style="color:#444;">Create pathways to national representation</span></li>
+                            <li style="margin-bottom: 10px; color:#f44336;">&#10004; <span style="color:#444;">Foster sportsmanship and discipline</span></li>
+                        </ul>
+                    </div>
+                    <div style="flex: 0 0 220px; max-width:220px; min-width:180px;">
+                        <img src="./mayuri-giri.jpg" alt="Mayuri Ghadigaonkar" style="width: 100%; border-radius: 14px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); object-fit:cover;">
+                        <div style="text-align:center; margin-top:10px; color:#444; font-weight:bold;">Mayuri Ghadigaonkar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title fade-in">Book Your TCAM Experience</h2>
+            <form class="booking-form fade-in" id="bookingForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="proof">Proof of DOB (Aadhar Card, PAN Card, Driving Licence)</label>
+                    <select id="proof" name="proof" required>
+                        <option value="">Select Proof</option>
+                        <option value="aadhar">Aadhar Card</option>
+                        <option value="pan">PAN Card</option>
+                        <option value="driving">Driving Licence</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="proof_file">Upload Proof Document</label>
+                    <input type="file" id="proof_file" name="proof_file" accept="image/*,.pdf" required>
+                    <small style="color:#666;">Accepted formats: PDF, JPG, PNG, JPEG</small>
+                </div>
+                <div class="form-group">
+                    <label for="photo">Upload Passport Size Photo <span style="color:#888;font-size:0.95em;">(Max 2MB, JPG/PNG/JPEG)</span></label>
+                    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/jpg" required>
+                    <small style="color:#666;">Only JPG, JPEG, or PNG. Max size: 2MB.</small>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <select id="district" name="district" required>
+                        <option value="">Select District</option>
+                        <option value="Ahmednagar">Ahmednagar</option>
+                        <option value="Akola">Akola</option>
+                        <option value="Amravati">Amravati</option>
+                        <option value="Aurangabad">Aurangabad</option>
+                        <option value="Beed">Beed</option>
+                        <option value="Bhandara">Bhandara</option>
+                        <option value="Buldhana">Buldhana</option>
+                        <option value="Chandrapur">Chandrapur</option>
+                        <option value="Dhule">Dhule</option>
+                        <option value="Gadchiroli">Gadchiroli</option>
+                        <option value="Gondia">Gondia</option>
+                        <option value="Hingoli">Hingoli</option>
+                        <option value="Jalgaon">Jalgaon</option>
+                        <option value="Jalna">Jalna</option>
+                        <option value="Kolhapur">Kolhapur</option>
+                        <option value="Latur">Latur</option>
+                        <option value="Mumbai City">Mumbai City</option>
+                        <option value="Mumbai Suburban">Mumbai Suburban</option>
+                        <option value="Nagpur">Nagpur</option>
+                        <option value="Nanded">Nanded</option>
+                        <option value="Nandurbar">Nandurbar</option>
+                        <option value="Nashik">Nashik</option>
+                        <option value="Osmanabad">Osmanabad</option>
+                        <option value="Palghar">Palghar</option>
+                        <option value="Parbhani">Parbhani</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Raigad">Raigad</option>
+                        <option value="Ratnagiri">Ratnagiri</option>
+                        <option value="Sangli">Sangli</option>
+                        <option value="Satara">Satara</option>
+                        <option value="Sindhudurg">Sindhudurg</option>
+                        <option value="Solapur">Solapur</option>
+                        <option value="Thane">Thane</option>
+                        <option value="Wardha">Wardha</option>
+                        <option value="Washim">Washim</option>
+                        <option value="Yavatmal">Yavatmal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Special Requirements</label>
+                    <textarea id="message" name="message" placeholder="Any special requirements or additional information..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Book Now</button>
+            </form>
+            <script>
+    // Photo size validation
+const photoInput = document.getElementById('photo');
+if (photoInput) {
+    photoInput.addEventListener('change', function() {
+        if (this.files[0] && this.files[0].size > 2 * 1024 * 1024) {
+            alert('Photo size must not exceed 2MB.');
+            this.value = '';
+        }
+    });
+}
+
+document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Show loading state
+    const submitBtn = this.querySelector('.submit-btn');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+    
+    const formData = new FormData(this);
+    console.log('Submitting form...');
+    
+    try {
+        // Add timeout to prevent hanging requests
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+        
+        const response = await fetch('save-booking.php', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        
+        if (!response.ok) {
+            throw new Error(`Server error: ${response.status} ${response.statusText}`);
+        }
+        
+        const text = await response.text();
+        console.log('Raw response:', text);
+        
+        // Reset button state
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        
+        try {
+            const result = JSON.parse(text);
+            if (result.status === 'success') {
+                const params = new URLSearchParams({
+                    name: formData.get('name'),
+                    district: formData.get('district'),
+                    phone: formData.get('phone'),
+                    bookingId: result.data && result.data.bookingId ? result.data.bookingId : '',
+                    photo: result.data && result.data.photo ? encodeURIComponent(result.data.photo) : ''
+                }).toString();
+                window.location.href = 'registration-success.html?' + params;
+            } else {
+                alert('Registration failed: ' + (result.message || 'Unknown error'));
+            }
+        } catch (jsonErr) {
+            console.error('JSON parsing error:', jsonErr);
+            alert('Server response error. Please try again or contact support.\n\nResponse: ' + text.substring(0, 200));
+        }
+    } catch (error) {
+        // Reset button state
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        
+        console.error('Submission error:', error);
+        
+        if (error.name === 'AbortError') {
+            alert('Request timed out. Please check your internet connection and try again.');
+        } else if (error.message.includes('Failed to fetch')) {
+            alert('Network error: Unable to connect to server.\n\nPossible causes:\n• Server is down\n• Network connectivity issues\n• Firewall blocking the request\n\nPlease try again later or contact support.');
+        } else {
+            alert('Submission failed: ' + error.message + '\n\nPlease try again or contact support.');
+        }
+    }
+});
+            </script>
+        </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Why Choose TCAM?</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Games completed in under 30 minutes with non-stop action that keeps players and spectators engaged throughout.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Competitive Play</h3>
+                    <p>Professional tournaments and leagues with structured formats that challenge players at every skill level.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Skill Development</h3>
+                    <p>Perfect for improving hand-eye coordination, reflexes, and cricket fundamentals in a condensed format.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">👥</div>
+                    <h3>Team Building</h3>
+                    <p>Ideal for corporate events, school programs, and community gatherings that bring people together.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🏟</div>
+                    <h3>Compact Venues</h3>
+                    <p>Requires minimal space compared to traditional cricket, making it accessible in urban environments.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📱</div>
+                    <h3>Easy Booking</h3>
+                    <p>Simple online booking system with flexible scheduling and instant confirmation for your convenience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <h3>500+</h3>
+                    <p>Games Played</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>100+</h3>
+                    <p>Tournaments Hosted</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>1000+</h3>
+                    <p>Happy Players</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>15</h3>
+                    <p>Venues Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Why Tennis Cricket Section -->
+    <section id="why-tennis-cricket" style="background: linear-gradient(120deg, #f8f9fa 60%, #e0e7ff 100%); padding: 70px 0 90px 0;">
+        <div style="max-width:1200px;margin:0 auto;">
+            <h2 style="text-align:center; font-size:2.8rem; color:#234; font-weight:800; margin-bottom:10px; letter-spacing:1px;">
+                <span style="background: linear-gradient(90deg, #ff6b35 30%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Why Tennis Cricket?
+                </span>
+            </h2>
+            <div style="text-align:center; font-size:1.25rem; color:#234; margin-bottom:36px;">
+                <span style="border-bottom:3px solid #2e8b57; padding-bottom:4px;">Cricket Live</span>
+            </div>
+            <div class="why-tennis-row" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:40px;">
+                <!-- Card 1 -->
+                <div class="why-tennis-card">
+                    <div class="why-icon" style="color:#ff6b35;">🏏</div>
+                    <h3 style="font-size:1.45rem; color:#764ba2; font-weight:700; margin-bottom:12px; letter-spacing:0.5px;">Live Matches</h3>
+                    <p style="color:#444; font-size:1.08rem; text-align:center; margin-bottom:0;">
+                        Experience the thrill of live tennis cricket matches with TCAM. Our platform offers real-time gameplay with professional standards.
+                    </p>
+                    <span class="why-badge" style="background:linear-gradient(90deg,#ff6b35 60%,#764ba2 100%);">Excitement</span>
+                </div>
+                <!-- Card 2 -->
+                <div class="why-tennis-card">
+                    <div class="why-icon" style="color:#2196f3;">📅</div>
+                    <h3 style="font-size:1.45rem; color:#2196f3; font-weight:700; margin-bottom:12px; letter-spacing:0.5px;">Flexible Scheduling</h3>
+                    <p style="color:#444; font-size:1.08rem; text-align:center; margin-bottom:0;">
+                        Enjoy the convenience of flexible scheduling with TCAM. We offer various time slots to accommodate your busy lifestyle.
+                    </p>
+                    <span class="why-badge" style="background:linear-gradient(90deg,#2196f3 60%,#7c6ee6 100%);">Convenience</span>
+                </div>
+                <!-- Card 3 -->
+                <div class="why-tennis-card">
+                    <div class="why-icon" style="color:#f44336;">🌟</div>
+                    <h3 style="font-size:1.45rem; color:#f44336; font-weight:700; margin-bottom:12px; letter-spacing:0.5px;">Star Players</h3>
+                    <p style="color:#444; font-size:1.08rem; text-align:center; margin-bottom:0;">
+                        Play alongside and learn from the best in the game. Our star players are here to guide you in your cricketing journey.
+                    </p>
+                    <span class="why-badge" style="background:linear-gradient(90deg,#f44336 60%,#ff9800 100%);">Inspiration</span>
+                </div>
+            </div>
+            <div class="why-tennis-row" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:40px; margin-top:40px;">
+                <!-- Card 4 -->
+                <div class="why-tennis-card">
+                    <div class="why-icon" style="color:#7c6ee6;">📲</div>
+                    <h3 style="font-size:1.45rem; color:#7c6ee6; font-weight:700; margin-bottom:12px; letter-spacing:0.5px;">Online Presence</h3>
+                    <p style="color:#444; font-size:1.08rem; text-align:center; margin-bottom:0;">
+                        TCAM players gain exposure through live matches and events, enhancing their visibility and opportunities in the cricketing world.
+                    </p>
+                    <span class="why-badge" style="background:linear-gradient(90deg,#7c6ee6 60%,#2196f3 100%);">Visibility</span>
+                </div>
+                <!-- Card 5 -->
+                <div class="why-tennis-card">
+                    <div class="why-icon" style="color:#43a047;">🤝</div>
+                    <h3 style="font-size:1.45rem; color:#43a047; font-weight:700; margin-bottom:12px; letter-spacing:0.5px;">Community Support</h3>
+                    <p style="color:#444; font-size:1.08rem; text-align:center; margin-bottom:0;">
+                        Join a thriving community of cricket enthusiasts and receive support, guidance, and encouragement at every step of your journey.
+                    </p>
+                    <span class="why-badge" style="background:linear-gradient(90deg,#43a047 60%,#b2ff59 100%);">Support</span>
+                </div>
+                <!-- Card 6 -->
+                <div class="why-tennis-card">
+                    <div class="why-icon" style="color:#ff9800;">🏅</div>
+                    <h3 style="font-size:1.45rem; color:#ff9800; font-weight:700; margin-bottom:12px; letter-spacing:0.5px;">Achievement Recognition</h3>
+                    <p style="color:#444; font-size:1.08rem; text-align:center; margin-bottom:0;">
+                        We celebrate your achievements, big or small. TCAM ensures that your hard work and dedication never go unnoticed.
+                    </p>
+                    <span class="why-badge" style="background:linear-gradient(90deg,#ff9800 60%,#f44336 100%);">Recognition</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview Section (Landing Page, 8 images only) -->
+    <section id="gallery-preview" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="IMG-20250628-WA0145.jpg" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="09july01.jpg" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="09july02.jpg" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0146.jpg" alt="Gallery 2"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0147.jpg" alt="Gallery 3"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0148.jpg" alt="Gallery 4"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0149.jpg" alt="Gallery 5"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0150.jpg" alt="Gallery 6"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0141.jpg" alt="Gallery 7"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0140.jpg" alt="Gallery 8"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0135.jpg" alt="Gallery 9"></div>
+                <div class="gallery-item"><img src="IMG-20250628-WA0132.jpg" alt="Gallery 10"></div>
+            </div>
+            <div style="text-align:center;margin-top:2rem;">
+                <a href="gallery.html" class="btn-primary" style="padding:0.7rem 2rem;font-size:1.1rem;">View Full Gallery</a>
+            </div>
+        </div>
+        <!-- Lightbox Modal for preview -->
+        <div id="gallery-lightbox" class="gallery-lightbox">
+            <span class="close-lightbox">&times;</span>
+            <img class="lightbox-img" src="" alt="Gallery Large">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TCAM</h3>
+                <a href="about.html">Our Story</a>
+                <a href="index.html">Meet the Team</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Get Involved</h3>
+                <a href="tournament.html">Tournaments</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <a href="https://www.facebook.com/share/173JkY8Mw4/" target="_blank" style="display:inline-block;margin-right:10px;vertical-align:middle;">
+                    <img src="Facebook.webp" alt="Facebook" style="width:32px;height:32px;vertical-align:middle;margin-right:8px;">Facebook
+                </a>
+                <a href="https://www.instagram.com/tenniscricketmaharashtra?igsh=anphb3MyZDExdTdu" target="_blank" style="display:inline-block;margin-right:10px;vertical-align:middle;">
+                    <img src="Instagram.webp" alt="Instagram" style="width:32px;height:32px;vertical-align:middle;margin-right:8px;">Instagram
+                </a>
+                <a href="https://youtube.com/@tenniscricketmaharashtra?si=pVYR1NoF-RY67Toy" target="_blank" style="display:inline-block;vertical-align:middle;">
+                    <img src="Youtube.webp" alt="YouTube" style="width:32px;height:32px;vertical-align:middle;margin-right:8px;">YouTube
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2023 Tennis Cricket Association of Maharashtra. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- jQuery and Owl Carousel JS -->
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script>
+        // Initialize Hero Carousel
+        $(document).ready(function(){
+            $('.hero-carousel').owlCarousel({
+                items: 1,
+                loop: true,
+                margin: 0,
+                nav: true,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                smartSpeed: 1000,
+                navText: [
+                    '<i class="icon-arrow-left"></i>',
+                    '<i class="icon-arrow-right"></i>'
+                ]
+            });
+        });
+        
+        // Remove the old hero carousel functionality
+        // (removing the old JavaScript code that handled the previous slider)
+        
+        // Smooth scroll to booking section
+        function scrollToBooking() {
+            const bookingSection = document.getElementById('booking');
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Fade-in animation for all elements with fade-in class
+        document.addEventListener('DOMContentLoaded', () => {
+            // General fade-in animation for all elements with fade-in class
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        fadeInObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            fadeInElements.forEach(element => fadeInObserver.observe(element));
+
+            // Gallery fade-in animation (for preview)
+            const galleryItems = document.querySelectorAll('#gallery-preview .gallery-item');
+            const galleryObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        galleryObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            galleryItems.forEach(item => galleryObserver.observe(item));
+
+            // Gallery lightbox functionality (for preview)
+            const lightbox = document.getElementById('gallery-lightbox');
+            const lightboxImg = document.querySelector('.lightbox-img');
+            const closeLightbox = document.querySelector('.close-lightbox');
+            document.querySelectorAll('#gallery-preview .gallery-item img').forEach(img => {
+                img.addEventListener('click', function() {
+                    lightbox.classList.add('active');
+                    lightboxImg.src = this.src;
+                    lightboxImg.alt = this.alt;
+                });
+            });
+            closeLightbox.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+                lightboxImg.src = '';
+            });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                    lightboxImg.src = '';
+                }
+            });
+
+            // Animate Why Tennis Cricket cards on scroll
+            const whyCards = document.querySelectorAll('.why-tennis-card');
+            const whyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        whyObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.13 });
+            whyCards.forEach(card => whyObserver.observe(card));
+        });
+    </script>
+</body>
+</html>
